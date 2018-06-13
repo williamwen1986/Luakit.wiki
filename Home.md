@@ -1,0 +1,1 @@
+Luakit is a multi-platform solution in lua , you can develop your app, IOS or android app with this tool, truely write once , use everywhere
