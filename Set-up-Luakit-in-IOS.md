@@ -38,7 +38,7 @@ Our demo lua source code is in the [luaSrc folder](https://github.com/williamwen
 
 Initialization Luakit
 -----------------------------
-Add below code to your entrance of your app. In most cases , you can do this in main function
+Add below code to your entrance of your app. In most cases , you can do this in main function, modify your main file name from main.m to main.mm and add below code
 
 ```object-c
 #import <UIKit/UIKit.h>
@@ -57,16 +57,19 @@ extern "C" {
 }
 
 int main(int argc, char * argv[]) {
-	 CommandLine::Init(argc, argv);
-    NSString *bundlePath = [[NSBundle mainBundle] bundlePath];
-    luaSetPackagePath([bundlePath cStringUsingEncoding:NSUTF8StringEncoding]);
-    setXXTEAKeyAndSign("2dxLua", strlen("2dxLua"), "XXTEA", strlen("XXTEA"));
-    scoped_ptr<BusinessMainDelegate> delegate(new BusinessMainDelegate());
-    scoped_ptr<BusinessRuntime> business_runtime(BusinessRuntime::Create());
-    business_runtime->Initialize(delegate.get());
-    business_runtime->Run();
-    @autoreleasepool {
-        return UIApplicationMain(argc, argv, nil, NSStringFromClass([AppDelegate class]));
-    }
+	CommandLine::Init(argc, argv);
+	NSString *bundlePath = [[NSBundle mainBundle] bundlePath];
+	luaSetPackagePath([bundlePath cStringUsingEncoding:NSUTF8StringEncoding]);
+	setXXTEAKeyAndSign("2dxLua", strlen("2dxLua"), "XXTEA", strlen("XXTEA"));
+	scoped_ptr<BusinessMainDelegate> delegate(new BusinessMainDelegate());
+	scoped_ptr<BusinessRuntime> business_runtime(BusinessRuntime::Create());
+	business_runtime->Initialize(delegate.get());
+	business_runtime->Run();
+	@autoreleasepool {
+	    return UIApplicationMain(argc, argv, nil, NSStringFromClass([AppDelegate class]));
+	}
 }
 ```
+
+Create your own business model
+-----------------------------
