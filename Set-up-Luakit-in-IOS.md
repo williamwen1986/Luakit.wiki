@@ -75,7 +75,7 @@ Create your own business model
 -----------------------------
 Refer to [Demo code](https://github.com/williamwen1986/Luakit/blob/master/LuaKitProject/IOS%20Demo/WeatherTest/WeatherTest/WeatherManager.mm), WeatherManager.mm  demonstrate how to connect IOS and lua, the below code is very similar between every bridging function, you can write a script to auto generate the bridging code
 
-```object-c
+```	objective-c
 +(void)pushLuaObject
 {
     lua_State * L = BusinessThread::GetCurrentThreadLuaState();
