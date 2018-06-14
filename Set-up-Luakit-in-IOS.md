@@ -40,7 +40,7 @@ Initialization Luakit
 -----------------------------
 Add below code to your entrance of your app. In most cases , you can do this in main function, modify your main file name from main.m to main.mm and add below code
 
-```c
+```c++
 #import <UIKit/UIKit.h>
 #import "AppDelegate.h"
 #include "base/command_line.h"
