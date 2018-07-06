@@ -51,66 +51,23 @@ LuaHelper.startLuaKit(this);
 ```
 Create your own business model
 -----------------------------
+Luakit provide general interface to connect java and lua ,Refer to [LuaHelper.java](https://github.com/williamwen1986/Luakit/blob/master/LuaKitProject/AndroidFrameWork/luakit/src/main/java/com/common/luakit/LuaHelper.java.java) 
 
-Refer to [Demo.java](https://github.com/williamwen1986/Luakit/blob/master/LuaKitProject/AndroidFrameWork/luakit/src/main/java/com/common/luakit/Demo.java) and [Demo jni](https://github.com/williamwen1986/Luakit/blob/master/LuaKitProject/src/Projects/jni/com_common_luakit_Demo.cpp). com_common_luakit_Demo.cpp file demonstrate how to connect android and lua, the below code is very similar between every bridging function, you can write a script to auto generate the bridging code
+```java
+Object[] ret =  (Object[]) LuaHelper.callLuaFunction("WeatherManager","getWeather");
 
-```c++
-static void pushLuaObject()
-{
-    lua_State * L = BusinessThread::GetCurrentThreadLuaState();
-    BEGIN_STACK_MODIFY(L)
-    std::string lua = "TEM_OC_OBJECT = require('WeatherManager')"; 
-    doString(L, lua.c_str());
-    lua_getglobal(L, "TEM_OC_OBJECT");
-    lua_pushnil(L);
-    lua_setglobal(L, "TEM_OC_OBJECT");
-    END_STACK_MODIFY(L, 1)
-}
-
-JNIEXPORT jobjectArray JNICALL Java_com_common_luakit_Demo_getWeatherNative
-  (JNIEnv *env, jclass c)
-{
-	lua_State * L = BusinessThread::GetCurrentThreadLuaState();
-    BEGIN_STACK_MODIFY(L)
-    pushLuaObject();
-    lua_pushstring(L, "getWeather");
-    lua_rawget(L, -2);
-    jobjectArray ret = NULL;
-    if (lua_isfunction(L, -1)) {
-        int err = lua_pcall(L, 0, 1, 0);
-        if (err != 0) {
-            luaError(L,"getWeather call error");
-        } else {
-            ret = (jobjectArray)object_copyToJava(L, env,-1);
-        }
-    } else {
-         luaError(L,"getWeather call error no such function");
+ILuaCallback callback = new ILuaCallback() {
+    @Override
+    public void onResult(Object o) {
+        Object[] ret = (Object[])o;
+        adapter.source = ret;
+        adapter.notifyDataSetChanged();
     }
-    END_STACK_MODIFY(L, 0)
-    return ret;
-}
+};
 
-JNIEXPORT void JNICALL Java_com_common_luakit_Demo_loadWeatherNative
-  (JNIEnv *env, jclass c, jobject callback)
- {
- 	lua_State * L = BusinessThread::GetCurrentThreadLuaState();
-    BEGIN_STACK_MODIFY(L)
-    pushLuaObject();
-    lua_pushstring(L, "loadWeather");
-    lua_rawget(L, -2);
-    if (lua_isfunction(L, -1)) {
-        object_fromjava(L, env ,callback);
-        int err = lua_pcall(L, 1, 0, 0);
-        if (err != 0) {
-            luaError(L,"loadWeather call error");
-        }
-    } else {
-        luaError(L,"loadWeather call error no such function");
-    }
-    END_STACK_MODIFY(L, 0)
- }
+LuaHelper.callLuaFunction("WeatherManager","loadWeather", callback);
 ```
-The goal of the above jni code is to connect the [lua file](https://github.com/williamwen1986/Luakit/blob/master/LuaKitProject/src/Projects/LuaSrc/WeatherManager.lua) , the lua code is the finally working code
+The goal of the above code is to connect the [lua file](https://github.com/williamwen1986/Luakit/blob/master/LuaKitProject/src/Projects/LuaSrc/WeatherManager.lua) , the lua code is the finally working code
 
 ```lua
 local _weatherManager = {}
