@@ -51,7 +51,7 @@ Add below code to your entrance of your app. In most cases , you can do this in 
 #include "base/thread_task_runner_handle.h"
 #include "common/base_lambda_support.h"
 extern "C" {
-#include "lua.h"
+#include "lua_h"
 #include "lualib.h"
 #include "lauxlib.h"
 }
@@ -124,14 +124,14 @@ _weatherManager.parseWeathers = function (responseStr,callback)
 end
 
 _weatherManager.loadWeather = function (callback)
-	lua.http.request({ url  = "http://tj.nineton.cn/Heart/index/all?city=CHSH000000",
+	lua_http.request({ url  = "http://tj.nineton.cn/Heart/index/all?city=CHSH000000",
 		onResponse = function (response)
 			if response.http_code ~= 200 then
 				if callback then
 					callback(nil)
 				end
 			else
-				lua.thread.postToThread(BusinessThreadLOGIC,"WeatherManager","parseWeathers",response.response,function(data)
+				lua_thread.postToThread(BusinessThreadLOGIC,"WeatherManager","parseWeathers",response.response,function(data)
 					if callback then
 						callback(data)
 					end
