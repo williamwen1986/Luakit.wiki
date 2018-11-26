@@ -126,7 +126,7 @@ return _weatherManager
 Maintain your own jni project
 -----------------------------
 
-Luakit is provide a integrated jni project in [the folder](https://github.com/williamwen1986/Luakit/tree/master/LuaKitProject/src/Projects/jni), you can go to this path in the console, and type the below command. Luakit is compile with [android-ndk-r10e](https://developer.android.com/ndk/downloads/older_releases#ndk-10c-downloads)
+Luakit is provide a integrated jni project in [the folder](https://github.com/williamwen1986/Luakit/tree/master/LuaKitProject/src/Projects/jni), you can go to this path in the console, and type the below command. Luakit is compile with [android-ndk-r16b](https://developer.android.com/ndk/downloads/older_releases#ndk-16b-downloads)
 
 ```
 ndk-build clean  NDK_PROJECT_PATH=. NDK_APPLICATION_MK=Application.mk NDK_MODULE_PATH=../../Projects

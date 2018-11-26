@@ -14,16 +14,9 @@ Go to Build Settings and Add Header Search Paths as below
 
 ```	
 $(SRCROOT)/src/Projects
-$(SRCROOT)/src/Projects/curl-7.43.0/include
 $(SRCROOT)/src/Projects/lua-5.1.5/lua
 $(SRCROOT)/src/Projects/common
 $(SRCROOT)/IOSFrameWork/Luakit/OCHelper
-```
-
-Add Library Search Paths as below
-
-```	
-$(SRCROOT)/src/Projects/openssl/lib
 ```
 
 Go Build Phases -> Target Dependencies -> add Luakit
