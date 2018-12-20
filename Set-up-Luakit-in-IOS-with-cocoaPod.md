@@ -1,0 +1,1 @@
+Set up Luakit in IOS with cocoaPod
