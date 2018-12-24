@@ -14,7 +14,7 @@ repositories {
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-    implementation 'com.github.williamwen1986:LuakitJitpack:1.0.2'
+    implementation 'com.github.williamwen1986:LuakitJitpack:1.0.4'
 }
 
 ```
