@@ -12,7 +12,7 @@ source 'https://github.com/williamwen1986/LuakitPod.git'
 
 target 'demo' do
   pod 'curl', '~> 1.0.0'
-  pod 'LuakitPod', '~> 1.0.11'
+  pod 'LuakitPod', '~> 1.0.12'
 end
 ```
 
