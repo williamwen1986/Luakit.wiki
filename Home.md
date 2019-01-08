@@ -1,10 +1,13 @@
 Luakit is a multi-platform solution in lua , you can develop your app, IOS or android app with this tool, truely write once , use everywhere
 
 
-[Android set up](https://github.com/williamwen1986/Luakit/wiki/Set-up-Luakit-in-android)
+[Set up Luakit in android with jitpack](https://github.com/williamwen1986/Luakit/wiki/Set-up-Luakit-in-android-with-jitpack)
 
+[Set up Luakit in IOS with cocoaPod](https://github.com/williamwen1986/Luakit/wiki/Set-up-Luakit-in-IOS-with-cocoaPod)
 
-[IOS set up](https://github.com/williamwen1986/Luakit/wiki/Set-up-Luakit-in-IOS)
+[Set up Luakit in android with source code](https://github.com/williamwen1986/Luakit/wiki/Set-up-Luakit-in-android-with-source-code)
+
+[Set up Luakit in IOS with source code](https://github.com/williamwen1986/Luakit/wiki/Set-up-Luakit-in-IOS-with-source-code)
 
 [IDE androidstudio and debug](https://github.com/williamwen1986/Luakit/wiki/IDE-AndroidStudio)
 
