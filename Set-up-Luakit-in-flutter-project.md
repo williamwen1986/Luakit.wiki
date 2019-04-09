@@ -3,7 +3,7 @@
 经过了几个月磨合实践，我们团队已经把接入flutter\_luakit\_plugin的成本降到最低，可以说是非常方便接入了。我们已经把flutter\_luakit\_plugin发布到flutter官方的插件仓库。首先，要像其他flutter插件一样，在pubspec.yaml里面加上依赖，可参考[demo配置](https://github.com/williamwen1986/flutter_luakit_demo/blob/master/pubspec.yaml)
 
 ```
-flutter_luakit_plugin: ^1.0.1
+flutter_luakit_plugin: ^1.0.3
 ```
 
 然后在ios项目的podfile加上ios的依赖，可参考[demo配置](https://github.com/williamwen1986/flutter_luakit_demo/blob/master/ios/Podfile)
@@ -12,7 +12,7 @@ flutter_luakit_plugin: ^1.0.1
 source 'https://github.com/williamwen1986/LuakitPod.git'
 source 'https://github.com/williamwen1986/curl.git'
 pod 'curl', '~> 1.0.0'
-pod 'LuakitPod', '~> 1.0.15'
+pod 'LuakitPod', '~> 1.0.16'
 ```
 
 然后在android项目app的build.gradle文件加上android的依赖，可参考[demo配置](https://github.com/williamwen1986/flutter_luakit_demo/blob/master/android/app/build.gradle)
@@ -24,7 +24,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.williamwen1986:LuakitJitpack:1.0.6'
+    implementation 'com.github.williamwen1986:LuakitJitpack:1.0.7'
 }
 
 ```
